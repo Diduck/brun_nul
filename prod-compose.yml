@@ -1,6 +1,8 @@
 services:
   nginx:
     build: .
+    # Tag the built image so each deployment is traceable (commit SHA in CI)
+    image: brun_nul:${IMAGE_TAG:-latest}
     ports:
       - "${PROD_PORT:-8080}:80"
     restart: unless-stopped
